@@ -101,7 +101,14 @@ func saveSitemap(dst string, set URLSet) error {
 }
 
 func isValidURL(urlLoc string) bool {
-	resp, err := http.Head(urlLoc)
+	// A URL that redirects is not a page of the sitemap: its target is.
+	client := &http.Client{
+		CheckRedirect: func(*http.Request, []*http.Request) error {
+			return http.ErrUseLastResponse
+		},
+	}
+
+	resp, err := client.Head(urlLoc)
 	if err != nil {
 		log.Printf("Error checking URL %s: %v\n", urlLoc, err)
 		return false
