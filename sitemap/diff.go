@@ -19,7 +19,7 @@ import (
 type Item struct {
 	Status  string    `json:"status,omitempty"`
 	Path    string    `json:"path,omitempty"`
-	Date    time.Time `json:"date,omitempty"`
+	Date    time.Time `json:"date,omitzero"`
 	Product string    `json:"product,omitempty"`
 	Version string    `json:"version,omitempty"`
 }

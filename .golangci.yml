@@ -8,6 +8,7 @@ linters:
     - err113
     - exhaustive
     - exhaustruct
+    - exhaustruct_v5
     - forbidigo
     - gosec
     - lll
@@ -15,6 +16,7 @@ linters:
     - nestif
     - nlreturn
     - noctx
+    - noinlineerr
     - paralleltest
     - prealloc
     - rowserrcheck
@@ -24,11 +26,13 @@ linters:
     - varnamelen
     - wrapcheck
     - wsl
+    - wsl_v5
   exclusions:
     generated: lax
     rules:
       - linters:
           - funlen
+          - goconst
         path: (.+)_test.go
       - path: version.go
         text: (version|commit|date) is a global variable
